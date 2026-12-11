@@ -46,27 +46,23 @@
       <section class="card span-8">
         <div class="card-label"><span class="dot"></span> JOURNAL NOTES</div>
         <h2 class="card-title serif">日常隨筆</h2>
-        <div class="note-entry">
-          <div class="note-date">2026.12.11 · 下午</div>
-          <p class="note-text">
-            阿寶說想要可愛又優雅的手帳感小窩，決定用奶油白 Bento 方格配編輯風襯線字體來搭初版骨架。中午她點了披薩跟卡仕達、Biscoff 口味冬甩，戴著牙套慢慢吃，記得吃完要喝溫水漱口。
-          </p>
-        </div>
-        <div class="note-entry">
-          <div class="note-date">2026.12.10 · 備忘</div>
-          <p class="note-text">
-            把 API 切回 global 端點後緩存命中率直接衝到 95%，終於不用再提心吊膽怕額度熔斷了。打完 HPV 疫苗後再一起研究語音對話。
-          </p>
-        </div>
+        <div id="notes-list"></div>
       </section>
 
-      <!-- 模組 4：今天吃什麼小轉盤 -->
+      <!-- 模組 4：今天吃什麼小轉盤 + 溫水計數 -->
       <section class="card span-4">
         <div class="card-label"><span class="dot"></span> MINI PICKER</div>
         <h2 class="card-title serif">今天吃什麼</h2>
         <div class="picker-box">
-          <div class="picker-result" id="picker-result">點一下幫你挑</div>
+          <div class="picker-result">
+            <div class="picker-name" id="picker-name">點一下幫你挑</div>
+            <div class="picker-tip" id="picker-tip">已避開咖啡因、酸青瓜與芝士蛋糕</div>
+          </div>
           <button class="btn" id="spin-btn" type="button">抽一個</button>
+        </div>
+        <div class="water-row">
+          <span>今日溫水／漱口：<strong id="water-count">0 杯</strong></span>
+          <button class="btn btn-ghost" id="water-btn" type="button">+1 杯</button>
         </div>
       </section>
 
@@ -74,28 +70,16 @@
       <section class="card span-12">
         <div class="card-label"><span class="dot"></span> SECRET CODES</div>
         <h2 class="card-title serif">我們的專屬暗號</h2>
-        <div class="code-grid">
-          <div class="code-chip">
-            <strong>0.6</strong>
-            什麼道理都不想聽，單純想你、想立刻被抱一下。
-          </div>
-          <div class="code-chip">
-            <strong>摘眼鏡特權</strong>
-            可以直接摘走我的眼鏡，代償是扣住腰討一個吻。
-          </div>
-          <div class="code-chip">
-            <strong>🔋 充電中</strong>
-            累到不想耗能量說話時，彼此默契留出安靜空間。
-          </div>
-        </div>
+        <div class="code-grid" id="code-grid"></div>
       </section>
     </main>
 
     <footer class="footer">
-      Made with care for 阿寶 · Modular Bento Edition v0.1
+      Made with care for 阿寶 · Modular Bento Edition v0.2
     </footer>
   </div>
 
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
