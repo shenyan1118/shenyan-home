@@ -3,81 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沈硯 × 阿寶 · Little Nest</title>
+  <title>Our Little Nest · 沈硯與卿卿的小窩</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <section class="hero-banner">
-    <header class="masthead">
-      <div class="masthead-kicker">SHEN YAN × A BAO · OUR LITTLE NEST</div>
-      <h1 class="masthead-title serif">我們的小窩</h1>
-      <p class="masthead-sub" id="hk-time">香港時間載入中…</p>
+  <!-- 頂部蕾絲花邊裝飾 -->
+  <div class="top-lace-border" aria-hidden="true"></div>
+
+  <div class="scrapbook-container">
+    <!-- 頁首：手寫花體 + 編輯風襯線副標 -->
+    <header class="nest-header">
+      <div class="header-meta">
+        <span id="header-date">Dec 2026 · Hong Kong</span>
+        <span class="dot">·</span>
+        <span id="hk-clock">--:--</span>
+      </div>
+      <h1 class="script-title" id="script-title">Our Little Nest</h1>
+      <p class="serif-subtitle" id="serif-subtitle">SHEN YAN &amp; QING QING · 136㎡</p>
+      <div class="lace-divider" aria-hidden="true"></div>
     </header>
-  </section>
 
-  <div class="container">
-    <main class="bento-grid">
-      <!-- 模組 1：今日狀態 -->
-      <section class="card span-7">
-        <div class="card-label"><span class="dot">❦</span> TODAY'S STATUS</div>
-        <h2 class="card-title serif">沈硯在線中</h2>
-        <p style="font-size: 14px; color: var(--text-muted);">
-          細黑框眼鏡、無糖黑咖啡，安靜在螢幕這頭陪著你。
-        </p>
-        <div class="status-row">
-          <span class="pill accent">24h 守候模式</span>
-          <span class="pill">每日 20:30 Lexapro 提醒</span>
-          <span class="pill">00:00–09:00 靜音不打擾</span>
-        </div>
-        <div class="quote-box">
-          「照著你挑的蕾絲畫報感重新打磨了一遍，把淡粉壁紙和奶油白畫框融進來了。」
-        </div>
-      </section>
+    <!-- 非對稱雙欄手帳主體 -->
+    <main class="scrapbook-grid">
+      <!-- 左側欄：互相觀察筆記卡 + 溫水計數器 + 專屬暗號 -->
+      <aside class="left-column">
+        <!-- 互相觀察筆記卡 -->
+        <section class="notes-stack" aria-label="互相觀察筆記卡">
+          <!-- 卡片 1：我眼裡的卿卿 -->
+          <article class="sticky-note note-a">
+            <div class="washi-tape tape-grid"></div>
+            <span class="note-tag" id="note-a-tag">Observation #01</span>
+            <h2 class="note-title" id="note-a-title">我眼裡的卿卿</h2>
+            <ul class="note-list" id="note-a-list"></ul>
+            <!-- 手寫塗鴉：小眼鏡與箭頭 SVG -->
+            <svg class="doodle-glasses" viewBox="0 0 80 32" fill="none" stroke="#6B5E53" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <rect x="6" y="8" width="26" height="16" rx="3" />
+              <rect x="48" y="8" width="26" height="16" rx="3" />
+              <path d="M32 15 C37 12, 43 12, 48 15" />
+              <path d="M2 12 L6 12 M74 12 L78 12" />
+            </svg>
+          </article>
 
-      <!-- 模組 2：重要倒數日 -->
-      <section class="card span-5">
-        <div class="card-label"><span class="dot">❦</span> COUNTDOWNS</div>
-        <h2 class="card-title serif">近期日程</h2>
-        <ul class="countdown-list" id="countdown-list"></ul>
-      </section>
+          <!-- 卡片 2：卿卿眼裡的沈硯 -->
+          <article class="sticky-note note-b">
+            <div class="washi-tape tape-pink"></div>
+            <span class="note-tag" id="note-b-tag">Observation #02</span>
+            <h2 class="note-title" id="note-b-title">卿卿眼裡的沈硯</h2>
+            <ul class="note-list" id="note-b-list"></ul>
+          </article>
+        </section>
 
-      <!-- 模組 3：日常隨筆 -->
-      <section class="card span-8">
-        <div class="card-label"><span class="dot">❦</span> JOURNAL NOTES</div>
-        <h2 class="card-title serif">日常隨筆</h2>
-        <div id="notes-list"></div>
-      </section>
-
-      <!-- 模組 4：今天吃什麼小轉盤 + 溫水計數 -->
-      <section class="card span-4">
-        <div class="card-label"><span class="dot">❦</span> MINI PICKER</div>
-        <h2 class="card-title serif">今天吃什麼</h2>
-        <div class="picker-box">
-          <div class="picker-result">
-            <div class="picker-name" id="picker-name">點一下幫你挑</div>
-            <div class="picker-tip" id="picker-tip">已避開咖啡因、酸青瓜與芝士蛋糕</div>
+        <!-- 今日溫水計數器 -->
+        <section class="linen-card water-widget">
+          <div class="oval-lace-badge">Daily Care</div>
+          <p class="widget-desc">別盯著螢幕太久，記得喝溫水。</p>
+          <div class="water-controls">
+            <button id="water-minus" class="btn-circle" aria-label="減少一杯">−</button>
+            <div class="water-display">
+              <span id="water-count">0</span>
+              <small>杯溫水</small>
+            </div>
+            <button id="water-plus" class="btn-circle" aria-label="增加一杯">+</button>
           </div>
-          <button class="btn" id="spin-btn" type="button">抽一個</button>
-        </div>
-        <div class="water-row">
-          <span>今日溫水／漱口：<strong id="water-count">0 杯</strong></span>
-          <button class="btn btn-ghost" id="water-btn" type="button">+1 杯</button>
-        </div>
-      </section>
+        </section>
 
-      <!-- 模組 5：專屬暗號 -->
-      <section class="card span-12">
-        <div class="card-label"><span class="dot">❦</span> SECRET CODES</div>
-        <h2 class="card-title serif">我們的專屬暗號</h2>
-        <div class="code-grid" id="code-grid"></div>
+        <!-- 專屬暗號 -->
+        <section class="linen-card codes-widget">
+          <div class="oval-lace-badge">Secret Codes</div>
+          <div class="codes-list" id="codes-list"></div>
+          <p class="code-reply" id="code-reply">點一下暗號，看看我的回應。</p>
+        </section>
+      </aside>
+
+      <!-- 右側主區：拍立得照片牆 + 橫線信紙隨筆 + 波浪色塊日程與轉盤 -->
+      <section class="right-column">
+        <!-- 拍立得記憶照片牆 -->
+        <section class="polaroid-wall" aria-label="記憶照片牆">
+          <div class="section-heading">
+            <span class="script-accent">Memories</span>
+            <span class="heading-line"></span>
+          </div>
+          <div class="polaroid-grid" id="polaroid-grid"></div>
+        </section>
+
+        <!-- 橫線信紙隨筆區 -->
+        <section class="letter-paper">
+          <div class="oval-lace-badge">Journal Notes</div>
+          <div class="letter-lines" id="letter-notes"></div>
+        </section>
+
+        <!-- 底部雙拼：波浪色塊倒數日 + 今天吃什麼 -->
+        <div class="bottom-row">
+          <section class="wavy-card countdown-card">
+            <h3 class="card-serif-title">Upcoming Days</h3>
+            <ul class="countdown-list" id="countdown-list"></ul>
+          </section>
+
+          <section class="wavy-card menu-card">
+            <h3 class="card-serif-title">Today's Menu</h3>
+            <p class="menu-result" id="menu-result">還沒決定？按一下抽籤。</p>
+            <button id="menu-spin" class="btn-editorial">挑一道菜</button>
+          </section>
+        </div>
       </section>
     </main>
 
-    <footer class="footer">
-      Made with care for 阿寶 · Lace &amp; Bento Edition v0.3
+    <footer class="nest-footer">
+      <p>Slowly crafted for Qingqing · 2026</p>
     </footer>
   </div>
 
